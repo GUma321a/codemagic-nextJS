@@ -1,0 +1,55 @@
+---
+// Фірмовий елемент webcifra: цифра з семи сегментів, як у логотипі.
+interface Props {
+  value: number;
+  class?: string;
+  animate?: boolean;
+}
+const { value, class: cls = '', animate = true } = Astro.props;
+
+const MAP: Record<number, string> = {
+  0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc',
+  5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg',
+};
+const segs = [
+  { id: 'a', x: 24, y: 4, w: 72, h: 18 },
+  { id: 'b', x: 98, y: 24, w: 18, h: 66 },
+  { id: 'c', x: 98, y: 110, w: 18, h: 66 },
+  { id: 'd', x: 24, y: 178, w: 72, h: 18 },
+  { id: 'e', x: 4, y: 110, w: 18, h: 66 },
+  { id: 'f', x: 4, y: 24, w: 18, h: 66 },
+  { id: 'g', x: 24, y: 91, w: 72, h: 18 },
+];
+const on = MAP[value % 10];
+---
+<svg
+  class={cls}
+  viewBox="0 0 120 200"
+  role="img"
+  aria-label={String(value)}
+  data-sevenseg={animate ? String(value) : undefined}
+>
+  {segs.map((s) => <rect class:list={['seg', on.includes(s.id) && 'on']} data-seg={s.id} x={s.x} y={s.y} width={s.w} height={s.h} rx="9" />)}
+</svg>
+
+<script>
+  const MAP: Record<number, string> = {
+    0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc',
+    5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg',
+  };
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<SVGSVGElement>('[data-sevenseg]').forEach((svg) => {
+    if (reduce) return;
+    const target = Number(svg.dataset.sevenseg) % 10;
+    const rects = svg.querySelectorAll<SVGRectElement>('[data-seg]');
+    const show = (n: number) => rects.forEach((r) => r.classList.toggle('on', MAP[n].includes(r.dataset.seg!)));
+    let i = 0;
+    show(0);
+    const tick = () => {
+      i += 1;
+      show(Math.min(i, target));
+      if (i < target) setTimeout(tick, 140 + i * 30);
+    };
+    setTimeout(tick, 500);
+  });
+</script>

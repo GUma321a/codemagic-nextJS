@@ -1,20 +1,36 @@
-# Next.js Basic Template
+# webcifra.com
 
-## What's included:
+Персональний сайт‑портфоліо Олександра Чернікова, FullStack‑розробника.
 
-- Eslint, Prettier
-- [Tailwind css](https://tailwindcss.com/docs/installation)
-- [Framer motion](https://www.framer.com/docs/animation/)
-- Basic layout
-- Basic components: Link, Button, Image, Motion
+**Стек:** Astro (без UI‑фреймворків) · Tailwind CSS v4 · Lucide / Phosphor icons · self‑hosted шрифти (Unbounded, Onest, JetBrains Mono).
 
-## Resources to read:
-- [Next.js docs](https://nextjs.org/docs/getting-started)
-- [How to Favicon in 2022](https://evilmartians.com/chronicles/how-to-favicon-in-2021-six-files-that-fit-most-needs)
+## Команди
 
-## Run project in development mode
-Create a file named `.env.local` in the root directory and insert values of environment variables. Refer to this example if needed: `.env.local.example`. After that launch server: `npm run dev`.
+```sh
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # статичний білд у dist/
+npm run preview
+```
 
-## Run project in production mode
+## Мови
 
-If you want to see get an overview of your website in production mode, enter `npm run build`, after build is successfully finished, enter `npm run start`.
+- `/` — українська (за замовчуванням), `/en/` — англійська.
+- Якщо мова пристрою англійська і користувач ще не обирав мову вручну, `/` перенаправляє на `/en/`.
+- Ручний вибір мови зберігається в `localStorage` (`lang`).
+- Усі тексти — `src/i18n/ui.ts`.
+
+## Контент
+
+- Контакти та стек — `src/data/site.ts`
+- Роботи (тексти, посилання, скріншоти) — `src/data/works.ts`, зображення — `src/assets/works/`
+  Порожній `url` приховує кнопку «Відкрити сайт».
+
+## Бренд
+
+Логотип — знак у стилі семисегментного індикатора («цифра»), що складає літеру **w**; акцентний сегмент — `#3038FF`.
+Компоненти: `src/components/LogoMark.astro`, `src/components/Logo.astro`, фавікон — `public/favicon.svg`.
+
+## Деплой
+
+Vercel: Framework preset **Astro**, Build `npm run build`, Output `dist`.

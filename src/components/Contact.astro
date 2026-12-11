@@ -1,0 +1,80 @@
+---
+import { ArrowUpRight, Copy, Check } from '@lucide/astro';
+import BrandIcon from './BrandIcon.astro';
+import { t, type Locale } from '../i18n/ui';
+import { site } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const d = t(locale).contact;
+---
+<section id="contact" class="pt-24 pb-28 sm:pt-32 sm:pb-36">
+  <div class="container-x">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <h2 data-reveal class="display text-[clamp(2.4rem,5.8vw,5.2rem)] leading-[1] lg:col-span-9">{d.title}</h2>
+      <p data-reveal style="--d:120ms" class="max-w-xl text-lg leading-relaxed text-muted lg:col-span-6">{d.text}</p>
+    </div>
+
+    <div data-reveal style="--d:200ms" class="mt-14 border-t border-line pt-10 sm:mt-20">
+      <div class="flex flex-wrap items-center gap-4">
+        <a
+          href={`mailto:${site.email}`}
+          class="group display relative text-[clamp(1.35rem,4.2vw,3.4rem)] leading-tight tracking-[-0.04em] break-all"
+          aria-label={d.email}
+        >
+          <span>{site.email}</span>
+          <span class="absolute -bottom-1 left-0 h-[3px] w-full origin-left scale-x-0 bg-accent transition-transform duration-500 ease-out-expo group-hover:scale-x-100"></span>
+        </a>
+        <button
+          type="button"
+          id="copy-email"
+          data-email={site.email}
+          data-copied={d.copied}
+          class="inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-line transition-colors hover:border-ink"
+          aria-label={d.copy}
+          title={d.copy}
+        >
+          <Copy size={18} class="copy-icon" />
+          <Check size={18} class="check-icon hidden text-accent" />
+        </button>
+      </div>
+
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href={`mailto:${site.email}`} class="btn btn-primary">
+          {d.email}
+          <ArrowUpRight size={18} class="icon-shift" />
+        </a>
+        <a href={site.telegram} target="_blank" rel="noopener" class="btn btn-ghost">
+          <BrandIcon name="telegram" size={19} />
+          {d.telegram}
+        </a>
+        <a href={site.github} target="_blank" rel="noopener" class="btn btn-ghost">
+          <BrandIcon name="github" size={19} />
+          {d.github}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const btn = document.getElementById('copy-email') as HTMLButtonElement | null;
+  btn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(btn.dataset.email!);
+      const copyIcon = btn.querySelector('.copy-icon')!;
+      const checkIcon = btn.querySelector('.check-icon')!;
+      const prev = btn.getAttribute('aria-label');
+      copyIcon.classList.add('hidden');
+      checkIcon.classList.remove('hidden');
+      btn.setAttribute('aria-label', btn.dataset.copied!);
+      setTimeout(() => {
+        copyIcon.classList.remove('hidden');
+        checkIcon.classList.add('hidden');
+        if (prev) btn.setAttribute('aria-label', prev);
+      }, 1800);
+    } catch {}
+  });
+</script>

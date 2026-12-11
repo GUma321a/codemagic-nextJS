@@ -1,0 +1,39 @@
+---
+import { ArrowUp } from '@lucide/astro';
+import Logo from './Logo.astro';
+import LangSwitch from './LangSwitch.astro';
+import BrandIcon from './BrandIcon.astro';
+import { t, localePath, type Locale } from '../i18n/ui';
+import { site } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const d = t(locale);
+const year = new Date().getFullYear();
+---
+<footer class="grain relative bg-ink text-paper">
+  <div class="container-x relative py-14">
+    <div class="flex flex-col gap-10 md:flex-row md:items-center md:justify-between">
+      <Logo href={localePath(locale)} inverted />
+      <div class="flex flex-wrap items-center gap-3">
+        <a href={site.telegram} target="_blank" rel="noopener" class="inline-flex size-11 items-center justify-center rounded-full border border-line-dark transition-colors hover:border-paper" aria-label="Telegram">
+          <BrandIcon name="telegram" size={19} />
+        </a>
+        <a href={site.github} target="_blank" rel="noopener" class="inline-flex size-11 items-center justify-center rounded-full border border-line-dark transition-colors hover:border-paper" aria-label="GitHub">
+          <BrandIcon name="github" size={19} />
+        </a>
+        <LangSwitch locale={locale} inverted />
+        <a href="#top" class="inline-flex size-11 items-center justify-center rounded-full bg-paper text-ink transition-colors hover:bg-accent hover:text-paper" aria-label={d.footer.top}>
+          <ArrowUp size={19} />
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col gap-2 border-t border-line-dark pt-6 font-mono text-xs text-muted-dark sm:flex-row sm:justify-between">
+      <p>© {year} {site.domain} · {site.name[locale]}. {d.footer.rights}</p>
+      <p>FullStack Developer · AI</p>
+    </div>
+  </div>
+</footer>

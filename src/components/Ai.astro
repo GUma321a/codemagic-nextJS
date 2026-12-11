@@ -1,0 +1,51 @@
+---
+import { Sparkles, Workflow } from '@lucide/astro';
+import { t, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const d = t(locale).ai;
+const cols = [
+  { icon: Sparkles, title: d.productTitle, items: d.product },
+  { icon: Workflow, title: d.processTitle, items: d.process },
+];
+---
+<section id="ai" class="px-3 sm:px-5">
+  <div class="grain relative overflow-hidden rounded-[2rem] bg-accent py-20 text-paper sm:rounded-[2.5rem] sm:py-28">
+    <!-- Декоративна сітка -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 [background-image:linear-gradient(to_right,rgb(244_242_237/0.09)_1px,transparent_1px),linear-gradient(to_bottom,rgb(244_242_237/0.09)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_65%)]"
+    >
+    </div>
+
+    <div class="container-x relative">
+      <div class="grid gap-8 lg:grid-cols-12">
+        <h2 data-reveal class="display text-[clamp(2.2rem,4.8vw,4.3rem)] leading-[1.02] lg:col-span-8">{d.title}</h2>
+        <p data-reveal style="--d:120ms" class="max-w-xl text-lg leading-relaxed text-paper/80 lg:col-span-7">
+          {d.text}
+        </p>
+      </div>
+
+      <div class="mt-14 grid gap-4 md:grid-cols-2 sm:mt-20">
+        {
+          cols.map((c, i) => (
+            <div data-reveal style={`--d:${i * 120}ms`} class="rounded-[1.5rem] bg-paper/[0.08] p-7 ring-1 ring-paper/15 sm:p-9">
+              <div class="flex items-center gap-3">
+                <c.icon size={22} stroke-width={1.7} />
+                <h3 class="display text-xl">{c.title}</h3>
+              </div>
+              <ul class="mt-7">
+                {c.items.map((item) => (
+                  <li class="border-t border-paper/15 py-3.5 text-[1.02rem] text-paper/90">{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,21 @@
+---
+import LogoMark from './LogoMark.astro';
+
+interface Props {
+  href: string;
+  inverted?: boolean;
+  label?: string;
+}
+const { href, inverted = false, label = 'webcifra' } = Astro.props;
+---
+<a href={href} class="group inline-flex items-center gap-2.5" aria-label={label}>
+  <LogoMark inverted={inverted} size={34} class="transition-transform duration-500 ease-out-expo group-hover:-rotate-6" />
+  <span
+    class:list={[
+      'font-display text-[1.15rem] font-semibold tracking-[-0.045em]',
+      inverted ? 'text-paper' : 'text-ink',
+    ]}
+  >
+    webcifra
+  </span>
+</a>

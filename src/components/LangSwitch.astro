@@ -1,0 +1,42 @@
+---
+import { t, localePath, locales, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  inverted?: boolean;
+}
+const { locale, inverted = false } = Astro.props;
+const d = t(locale);
+---
+<div
+  class:list={[
+    'relative flex items-center rounded-full border p-1 font-mono text-[0.72rem] font-medium tracking-wide',
+    inverted ? 'border-line-dark' : 'border-line',
+  ]}
+  role="group"
+  aria-label={d.lang.label}
+>
+  {
+    locales.map((l) => (
+      <a
+        href={localePath(l)}
+        hreflang={l}
+        lang={l}
+        data-set-lang={l}
+        aria-current={l === locale ? 'true' : undefined}
+        class:list={[
+          'rounded-full px-2.5 py-1.5 transition-colors',
+          l === locale
+            ? inverted
+              ? 'bg-paper text-ink'
+              : 'bg-ink text-paper'
+            : inverted
+              ? 'text-paper/60 hover:text-paper'
+              : 'text-ink/55 hover:text-ink',
+        ]}
+      >
+        {d.lang[l]}
+      </a>
+    ))
+  }
+</div>

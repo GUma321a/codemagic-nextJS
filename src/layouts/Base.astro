@@ -1,0 +1,116 @@
+---
+import '@fontsource-variable/unbounded';
+import '@fontsource-variable/onest';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import { t, localePath, type Locale } from '../i18n/ui';
+import { site } from '../data/site';
+
+interface Props {
+  locale: Locale;
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const { locale, title, description, noindex = false } = Astro.props;
+const d = t(locale);
+const pageTitle = title ?? d.meta.title;
+const pageDescription = description ?? d.meta.description;
+
+const ukUrl = new URL(localePath('uk'), site.url).href;
+const enUrl = new URL(localePath('en'), site.url).href;
+const canonical = locale === 'uk' ? ukUrl : enUrl;
+const ogImage = new URL('/og.png', site.url).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name[locale],
+  jobTitle: 'FullStack Developer',
+  url: canonical,
+  email: `mailto:${site.email}`,
+  sameAs: [site.github, site.telegram],
+  knowsAbout: ['Web development', 'JavaScript', 'TypeScript', 'Node.js', 'Next.js', 'Astro', 'AI integrations'],
+};
+---
+<!doctype html>
+<html lang={locale} data-locale={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="alternate" hreflang="uk" href={ukUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={ukUrl} />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#f4f2ed" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="webcifra" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={d.meta.ogLocale} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <!--
+      Мова за замовчуванням — українська.
+      Якщо користувач ще не обирав мову вручну, а мова пристрою англійська — відкриваємо /en/.
+    -->
+    {
+      locale === 'uk' && !noindex && (
+        <script is:inline>
+          (function () {
+            try {
+              var saved = localStorage.getItem('lang');
+              if (saved === 'uk') return;
+              var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+              var primary = String(langs[0] || '').toLowerCase();
+              if (saved === 'en' || primary.indexOf('en') === 0) {
+                location.replace('/en' + location.pathname.replace(/\/$/, '') + '/' + location.search + location.hash);
+              }
+            } catch (e) {}
+          })();
+        </script>
+      )
+    }
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body class="min-h-dvh overflow-x-clip">
+    <slot />
+
+    <script>
+      const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              e.target.classList.add('is-in');
+              io.unobserve(e.target);
+            }
+          }
+        },
+        { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+      );
+      els.forEach((el) => io.observe(el));
+
+      document.querySelectorAll<HTMLAnchorElement>('[data-set-lang]').forEach((a) => {
+        a.addEventListener('click', () => {
+          try {
+            localStorage.setItem('lang', a.dataset.setLang!);
+          } catch {}
+        });
+      });
+    </script>
+  </body>
+</html>
