@@ -64,18 +64,15 @@ const jsonLd = {
 
     <!--
       Мова за замовчуванням — українська.
-      Якщо користувач ще не обирав мову вручну, а мова пристрою англійська — відкриваємо /en/.
+      /en/ відкриваємо лише тим, хто сам обрав англійську в перемикачі.
+      За мовою браузера не перенаправляємо: Googlebot рендерить сторінки з en-US і не побачив би українську версію.
     -->
     {
       locale === 'uk' && !noindex && (
         <script is:inline>
           (function () {
             try {
-              var saved = localStorage.getItem('lang');
-              if (saved === 'uk') return;
-              var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-              var primary = String(langs[0] || '').toLowerCase();
-              if (saved === 'en' || primary.indexOf('en') === 0) {
+              if (localStorage.getItem('lang') === 'en') {
                 location.replace('/en' + location.pathname.replace(/\/$/, '') + '/' + location.search + location.hash);
               }
             } catch (e) {}
