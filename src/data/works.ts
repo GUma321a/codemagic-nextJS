@@ -56,7 +56,7 @@ export const works: Work[] = [
   {
     slug: 'smart-energy',
     title: 'Smart Energy',
-    url: '',
+    url: 'https://smart-energy-tau.vercel.app',
     year: '2026',
     kind: 'desktop',
     image: smartEnergy,
@@ -85,7 +85,7 @@ export const works: Work[] = [
   {
     slug: 'burners',
     title: 'Burners',
-    url: '',
+    url: 'https://burners-xi.vercel.app',
     year: '2026',
     kind: 'desktop',
     image: burners,
@@ -143,7 +143,7 @@ export const works: Work[] = [
   {
     slug: 'gosai-removals',
     title: 'Gosai Removals',
-    url: '',
+    url: 'https://gosai-removals.vercel.app',
     year: '2026',
     kind: 'desktop',
     image: gosai,
